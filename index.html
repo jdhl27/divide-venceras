@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Divide&Vencerás — Gastos Compartidos</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <div class="noise"></div>
+
+  <header>
+    <div class="logo">Divide<span>&</span>Vencerás</div>
+    <p class="tagline">Calcula quién le debe qué a quién — sin drama.</p>
+  </header>
+
+  <main>
+
+    <!-- PASO 1: Personas -->
+    <section class="card" id="section-people">
+      <div class="step-label">01</div>
+      <h2>¿Quiénes participan?</h2>
+      <div class="people-input-row">
+        <input type="text" id="person-input" placeholder="Nombre de la persona" maxlength="20" />
+        <button id="add-person-btn" onclick="addPerson()">+ Agregar</button>
+      </div>
+      <div id="people-list" class="people-list"></div>
+    </section>
+
+    <!-- PASO 2: Gastos -->
+    <section class="card" id="section-expenses">
+      <div class="step-label">02</div>
+      <h2>¿Quién pagó qué?</h2>
+      <div class="expense-form">
+        <input type="text" id="expense-desc" placeholder="Descripción (ej: Cena)" maxlength="30" />
+        <input type="number" id="expense-amount" placeholder="Monto ($)" min="0" step="0.01" />
+        <select id="expense-payer">
+          <option value="">— Pagó —</option>
+        </select>
+        <div class="split-section">
+          <label class="split-label">Dividir entre:</label>
+          <div id="expense-participants" class="participant-checks"></div>
+        </div>
+        <button onclick="addExpense()">+ Registrar gasto</button>
+      </div>
+      <div id="expenses-list" class="expenses-list"></div>
+    </section>
+
+    <!-- PASO 3: Resultado -->
+    <section class="card" id="section-results">
+      <div class="step-label">03</div>
+      <h2>¿Quién le debe a quién?</h2>
+      <button id="calculate-btn" onclick="calculate()">Calcular ahora</button>
+      <div id="results-container"></div>
+    </section>
+
+  </main>
+
+  <footer>Hecho con 🧮 para grupos que no quieren peleas de dinero.</footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
